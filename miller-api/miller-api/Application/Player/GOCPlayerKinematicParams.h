@@ -114,7 +114,7 @@ namespace app::player {
 		virtual void OnGOCEvent(GOCEvent event, hh::game::GameObject& ownerGameObject, void* data) override;
         const csl::math::Transform& GetTransform() const;
         csl::math::Matrix34 GetWorldMatrix() const;
-        void SetPosition(const csl::math::Vector4& position);
+        void SetPosition(const csl::math::Vector3& position);
         void SetRotation(const csl::math::Matrix34& rotation);
         const csl::math::Quaternion& GetRotation() const;
         void SetRotation(const csl::math::Quaternion& rotation);

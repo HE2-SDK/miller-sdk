@@ -129,8 +129,13 @@ namespace csl::ut
 				this->m_pBuffer[i].~T();
 			}
 
-			if (m_pAllocator && !isUninitialized())
+			this->m_length = 0;
+
+			if (m_pAllocator && !isUninitialized()) {
 				m_pAllocator->Free(this->m_pBuffer);
+				this->m_pBuffer = nullptr;
+				this->m_capacity = csl::ut::SIGN_BIT;
+			}
 		}
 
 		Array<T, S>& operator=(Array<T, S>&& other) {

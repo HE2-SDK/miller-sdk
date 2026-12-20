@@ -114,6 +114,8 @@ template class csl::ut::StringMap<hh::anim::EventData*>;
 template class csl::ut::MoveArray<csl::ut::StringMap<hh::anim::EventData*>>;
 template class csl::ut::InplaceMoveArray<hh::anim::AsmResourceManager::ClipBindInfo, 5>;
 template class csl::ut::InplaceBitArray<4>;
+template class csl::ut::MoveArray<hh::physics::ResPhysicsMeshBullet::ShapeInfo>;
+template class csl::ut::MoveArray<btCompoundShape*>;
 
 template class hh::fnd::HandleManager<hh::fnd::Messenger>;
 template class hh::fnd::Handle<hh::fnd::Messenger>;

@@ -92,6 +92,7 @@ namespace millersdk::ucsl {
 #include "cslib/csl/ut/Color.h"
 #include "cslib/csl/ut/NonCopyable.h"
 #include "cslib/csl/ut/Pair.h"
+#include "cslib/csl/ut/Pair.h"
 #include "cslib/csl/ut/String.h"
 #include "cslib/csl/ut/VariableString.h"
 #include "cslib/csl/ut/Byteswap.h"
@@ -106,12 +107,15 @@ namespace millersdk::ucsl {
 #include "cslib/csl/fnd/Delegate.h"
 #include "cslib/csl/fnd/Function.h"
 #include "cslib/csl/fnd/ThreadSleep.h"
+#include "cslib/csl/fnd/Thread.h"
 
 #include <LinearMath/btDefaultMotionState.h>
 #include <BulletCollision/CollisionShapes/btSphereShape.h>
 #include <BulletCollision/CollisionShapes/btBoxShape.h>
 #include <BulletCollision/CollisionShapes/btCylinderShape.h>
 #include <BulletCollision/CollisionShapes/btCapsuleShape.h>
+#include <BulletCollision/CollisionShapes/btCompoundShape.h>
+#include <BulletCollision/CollisionShapes/btConvexHullShape.h>
 #include <BulletDynamics/Dynamics/btRigidBody.h>
 #include <BulletDynamics/Dynamics/btDiscreteDynamicsWorld.h>
 #include <BulletDynamics/ConstraintSolver/btGeneric6DofSpring2Constraint.h>
@@ -306,7 +310,8 @@ namespace millersdk::ucsl {
 // #include "Hedgehog/Needle/DefaultDeferredRenderJob.h"
 #include "Hedgehog/Needle/ModifiedCamera.h"
 // #include "Hedgehog/Needle/RenderableRenderJob.h"
-// #include "Hedgehog/Needle/PostEffectRenderJob.h"
+#include "Hedgehog/Needle/PostEffectRenderJob.h"
+#include "Hedgehog/Needle/SMAAJob.h"
 // #include "Hedgehog/Needle/PostEffectPipelineJob.h"
 // #include "Hedgehog/Needle/PostEffectLitePipelineJob.h"
 // #include "Hedgehog/Needle/OcclusionCullingViewJob.h"
@@ -606,12 +611,15 @@ namespace millersdk::ucsl {
 
 #include "Hedgehog/Physics/ShapeHolder.h"
 #include "Hedgehog/Physics/EventQueue.h"
+#include "Hedgehog/Physics/ResHeightField.h"
+#include "Hedgehog/Physics/ResPhysicsMesh.h"
 #include "Hedgehog/Physics/GOCCollider.h"
 #include "Hedgehog/Physics/GOCSphereCollider.h"
 #include "Hedgehog/Physics/GOCBoxCollider.h"
 #include "Hedgehog/Physics/GOCCapsuleCollider.h"
 #include "Hedgehog/Physics/GOCCylinderCollider.h"
 #include "Hedgehog/Physics/GOCMeshCollider.h"
+#include "Hedgehog/Physics/GOCHeightFieldCollider.h"
 #include "Hedgehog/Physics/PhysicsWorld.h"
 #include "Hedgehog/Physics/PhysicsWorldBullet.h"
 #include "Hedgehog/Physics/PhysicsQueryJob.h"
@@ -866,12 +874,10 @@ namespace millersdk::ucsl {
 #include "Application/Player/PlayerCounterTimer.h"
 #include "Application/Player/PlayerHsmContext.h"
 #include "Application/Player/Blackboard/BlackboardContent.h"
-#include "Application/Player/Blackboard/BlackboardAmy.h"
 #include "Application/Player/Blackboard/BlackboardSpeed.h"
 #include "Application/Player/Blackboard/BlackboardItem.h"
 #include "Application/Player/Blackboard/BlackboardBattle.h"
 #include "Application/Player/Blackboard/BlackboardStatus.h"
-#include "Application/Player/Blackboard/BlackboardTails.h"
 #include "Application/Player/Blackboard/Blackboard.h"
 #include "Application/Player/Blackboard/GOCPlayerBlackboard.h"
 #include "Application/Player/StateParameter.h"
@@ -935,6 +941,7 @@ namespace millersdk::ucsl {
 #include "Application/UI/RequestOverlayWindow.h"
 #include "Application/UI/RequestOverlayCaption.h"
 #include "Application/UI/UIOverlayService.h"
+#include "Application/UI/UIOptionConfig.h"
 #include "Application/UI/Messages.h"
 
 #include "Application/Game/Helpers.h"
@@ -946,7 +953,8 @@ namespace millersdk::ucsl {
 // #include "Application/Game/GameModeResourceManager.h"
 #include "Application/Game/GameMode.h"
 // #include "Application/Game/GameModeStage.h"
-// #include "Application/Game/GameModeExtension.h"
+#include "Application/Game/GameModeExtension.h"
+#include "Application/Game/GameModeInputExtension.h"
 // #include "Application/Game/GameModeLayerStatusExtension.h"
 // #include "Application/Game/Timestamp.h"
 // #include "Application/Game/TimeService.h"
@@ -973,6 +981,7 @@ namespace millersdk::ucsl {
 #include "Application/Graphics/ResFxColFile2.h"
 #include "Application/Graphics/SceneParameters.h"
 #include "Application/Graphics/FxParamManager.h"
+#include "Application/Graphics/ResPointcloudModel.h"
 // #include "Application/Graphics/FxParamTimeProgressExtension.h"
 // #include "Application/Graphics/FxColManager.h"
 #include "Application/ResSvCol2.h"

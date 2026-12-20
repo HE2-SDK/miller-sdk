@@ -146,7 +146,7 @@ namespace app_cmn::fsm {
                     auto oldStateIt = oldStates.end();
                     auto newStateIt = newStates.end();
 
-                    while (oldStateIt != oldStates.begin() && newStateIt != newStates.begin());
+                    while (oldStateIt != oldStates.begin() && newStateIt != newStates.begin())
                     {
                         oldStateIt--;
                         newStateIt--;

@@ -9,6 +9,9 @@ namespace hh::physics {
             BOX,
             CAPSULE,
             CYLINDER,
+            MESH,
+            HEIGHTFIELD,
+            SKINNED_MESH,
         };
 
         struct SphereParameters {
